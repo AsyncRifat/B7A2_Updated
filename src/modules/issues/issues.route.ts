@@ -18,5 +18,10 @@ router.patch(
   auth(USER_ROLE.contributor, USER_ROLE.maintainer),
   issuesController.issueUpdate,
 );
+router.delete(
+  '/:id',
+  auth(USER_ROLE.maintainer),
+  issuesController.issueDelete,
+);
 
 export const issueRoute = router;

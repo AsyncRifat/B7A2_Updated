@@ -137,11 +137,7 @@ const issueUpdate = async (req: Request, res: Response) => {
       }
     }
 
-    if (
-      type !== undefined &&
-      type !== 'bug' &&
-      type !== 'feature_request'
-    ) {
+    if (type !== undefined && type !== 'bug' && type !== 'feature_request') {
       return sendResponse(res, {
         statusCode: 400,
         success: false,
@@ -171,9 +167,37 @@ const issueUpdate = async (req: Request, res: Response) => {
   }
 };
 
+const issueDelete = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const deletedCount = await issuesService.deleteIssueFromDB(id as string);
+
+    if (!deletedCount) {
+      return sendResponse(res, {
+        statusCode: 404,
+        success: false,
+        message: 'Issue not found',
+      });
+    }
+
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: 'Issue deleted successfully',
+    });
+  } catch (error: any) {
+    sendResponse(res, {
+      statusCode: 500,
+      success: false,
+      message: error.message,
+      error: error,
+    });
+  }
+};
 export const issuesController = {
   createIssues,
   getAllIssues,
   getSingleIssue,
   issueUpdate,
+  issueDelete,
 };

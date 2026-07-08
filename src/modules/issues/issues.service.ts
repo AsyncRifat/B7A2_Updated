@@ -196,10 +196,20 @@ const updateIssueFromDB = async (id: string, payload: IIssueUpdatePayload) => {
   return result.rows[0];
 };
 
+const deleteIssueFromDB = async (id: string) => {
+  const result = await pool.query(
+    `DELETE FROM issues WHERE id = $1 RETURNING id`,
+    [id],
+  );
+
+  return result.rowCount;
+};
+
 export const issuesService = {
   createIssuesIntoDB,
   getAllIssuesIntoDB,
   getSingleIssueFromDB,
   getIssueByIdFromDB,
   updateIssueFromDB,
+  deleteIssueFromDB,
 };
